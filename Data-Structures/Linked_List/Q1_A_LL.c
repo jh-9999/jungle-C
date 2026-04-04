@@ -91,6 +91,71 @@ int main()
 int insertSortedLL(LinkedList *ll, int item)
 {
 	/* add your code here */
+	
+	ListNode *pre, *cur;
+	int inx;
+
+	//빈 리스트 처리
+	if (ll -> head == NULL){
+		ListNode *newNode = malloc(sizeof(ListNode));
+		if(newNode == NULL) return -1;
+
+		newNode -> item = item;
+		newNode -> next = NULL;
+		ll->head = newNode;
+		ll->size += 1;
+
+		return 0;
+	}
+
+	//헤드에 삽입 or 중복 체크
+	if(ll->head->item == item) return -1;
+	if(item < ll->head->item){
+		ListNode *newNode = malloc(sizeof(ListNode));
+		if(newNode == NULL) return -1;
+
+		newNode -> item = item;
+		newNode -> next = ll->head;
+		ll->head = newNode;
+		ll->size += 1;
+
+		return 0;
+	}
+
+	inx = 1;
+	pre = ll->head;
+	cur = pre->next;
+
+	// 중간 / 끝 삽입
+	while(cur != NULL){
+		if(cur->item == item) return -1;
+		if(item < cur->item){
+			ListNode *newNode = malloc(sizeof(ListNode));
+			if(newNode == NULL) return -1;
+
+			newNode -> item = item;
+			newNode -> next = cur;
+			pre -> next = newNode;
+			ll->size += 1;
+
+			return inx;
+		}
+		pre = cur;
+		cur = cur -> next;
+		inx ++;
+	}
+
+	// 마지막 삽입
+
+	ListNode *newNode = malloc(sizeof(ListNode));
+	if(newNode == NULL) return -1;
+
+	newNode -> item = item;
+	newNode -> next = NULL;
+	pre -> next = newNode;
+	ll -> size += 1;
+
+	return inx;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

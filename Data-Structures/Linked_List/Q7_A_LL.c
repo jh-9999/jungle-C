@@ -88,6 +88,34 @@ int main()
 void RecursiveReverse(ListNode **ptrHead)
 {
 	/* add your code here */
+	
+	ListNode *nodeArray[100];
+	int idx = 0;
+
+	ListNode *cur;
+
+	cur = *ptrHead;
+	if(cur == NULL) return;
+
+	while(cur){
+		nodeArray[idx] = cur;
+		cur = cur -> next;
+		idx++;
+	}
+
+	idx--;
+	*ptrHead = nodeArray[idx];
+	idx--;
+
+	cur = *ptrHead;
+
+	while(idx >= 0){
+		cur->next = nodeArray[idx];
+		cur = cur ->next;
+		idx --;
+	}
+
+	cur -> next = NULL;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

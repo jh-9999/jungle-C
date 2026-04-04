@@ -103,6 +103,51 @@ int main()
 void frontBackSplitLinkedList(LinkedList *ll, LinkedList *resultFrontList, LinkedList *resultBackList)
 {
 	/* add your code here */
+	if (ll->size == 0){
+		resultFrontList->head = NULL;
+		resultBackList->head = NULL;
+		resultFrontList->size = 0;
+		resultBackList->size = 0;
+		return;
+	}
+
+	int frontSize = (ll->size +1) / 2;
+	int idx = 1;
+
+	ListNode *cur_head, *cur_next, *front_head, *front_tail;
+
+	cur_head = ll -> head;
+	front_head = NULL;
+	front_tail = NULL;
+
+	while(cur_head && idx <= frontSize){
+		if (front_head == NULL){
+			front_head = cur_head;
+			front_tail = cur_head;
+		}else{
+			front_tail -> next = cur_head;
+			front_tail = cur_head;
+		}
+
+		cur_next = cur_head -> next;
+		cur_head -> next = NULL;
+		cur_head = cur_next;
+	
+		idx++;
+	}
+
+	resultFrontList -> head = front_head;
+	resultFrontList -> size = frontSize;
+	if (cur_head == NULL){
+		resultBackList->head = NULL;
+		resultBackList->size = 0;
+	}else{
+		resultBackList->head = cur_head;
+		resultBackList->size = ll->size - frontSize;
+	}
+
+	ll->head = NULL;
+	ll->size = 0;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
