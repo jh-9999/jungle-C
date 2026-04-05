@@ -53,9 +53,9 @@ int main()
 
     Stack s;
 
-    s.ll.head=NULL;
-	s.ll.size =0;
-	s.ll.tail =NULL;
+    s.ll.head = NULL;
+		s.ll.size = 0;
+		s.ll.tail = NULL;
 
     c =1;
 
@@ -104,6 +104,18 @@ int main()
 int isStackPairwiseConsecutive(Stack *s)
 {
   /* add your code here */
+	if(isEmptyStack(s)) return 0;
+	if(s->ll.size % 2 != 0) return 0;
+
+	int stackSize = (s->ll.size) / 2;
+	int firstItem;
+	int secondItem;
+	for (int i = 0; i < stackSize; i++){
+		firstItem = pop(s);
+		secondItem = pop(s);
+		if(abs(firstItem - secondItem) != 1) return 0;
+	}
+	return 1;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

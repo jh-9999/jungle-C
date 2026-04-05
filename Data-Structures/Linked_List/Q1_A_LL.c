@@ -91,71 +91,61 @@ int main()
 int insertSortedLL(LinkedList *ll, int item)
 {
 	/* add your code here */
-	
-	ListNode *pre, *cur;
-	int inx;
-
-	//빈 리스트 처리
-	if (ll -> head == NULL){
+	ListNode *cur = ll -> head;
+	if(cur == NULL){
 		ListNode *newNode = malloc(sizeof(ListNode));
-		if(newNode == NULL) return -1;
 
-		newNode -> item = item;
 		newNode -> next = NULL;
-		ll->head = newNode;
-		ll->size += 1;
-
-		return 0;
-	}
-
-	//헤드에 삽입 or 중복 체크
-	if(ll->head->item == item) return -1;
-	if(item < ll->head->item){
-		ListNode *newNode = malloc(sizeof(ListNode));
-		if(newNode == NULL) return -1;
-
 		newNode -> item = item;
-		newNode -> next = ll->head;
-		ll->head = newNode;
-		ll->size += 1;
+		ll -> head = newNode;
+		ll -> size += 1;
+		return 0;
+	}
+	if(ll->head->item == item) return -1;
+
+	if(ll->head->item > item){
+		ListNode *newNode = malloc(sizeof(ListNode));
+
+		newNode -> next = cur;
+		newNode -> item = item;
+		ll -> head = newNode;
+		ll -> size += 1;
 
 		return 0;
 	}
 
-	inx = 1;
-	pre = ll->head;
-	cur = pre->next;
+	int idx = 1;
+	int targetIdx = 0;
 
-	// 중간 / 끝 삽입
-	while(cur != NULL){
+	ListNode *target,*pre;
+	target = NULL;
+
+	while(cur){
 		if(cur->item == item) return -1;
-		if(item < cur->item){
-			ListNode *newNode = malloc(sizeof(ListNode));
-			if(newNode == NULL) return -1;
-
-			newNode -> item = item;
-			newNode -> next = cur;
-			pre -> next = newNode;
-			ll->size += 1;
-
-			return inx;
+		if(cur->item < item){
+			target = cur;
+			targetIdx = idx;
 		}
 		pre = cur;
 		cur = cur -> next;
-		inx ++;
+		idx++;
 	}
-
-	// 마지막 삽입
-
+	
 	ListNode *newNode = malloc(sizeof(ListNode));
-	if(newNode == NULL) return -1;
-
-	newNode -> item = item;
-	newNode -> next = NULL;
-	pre -> next = newNode;
-	ll -> size += 1;
-
-	return inx;
+	
+	if (target == NULL){
+		newNode -> next = NULL;
+		newNode -> item = item;
+		pre -> next = newNode;
+		ll -> size +=1;
+		return idx;
+	}else{
+		newNode -> next = target -> next;
+		newNode -> item = item;
+		target -> next = newNode;
+		ll -> size +=1;
+		return targetIdx;
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

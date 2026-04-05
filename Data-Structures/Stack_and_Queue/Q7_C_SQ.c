@@ -105,6 +105,36 @@ int main()
 int balanced(char *expression)
 {
 /* add your code here */
+	Stack s;
+	s.ll.head = NULL;
+	s.ll.size = 0;
+	int idx = 0;
+	int item;
+	int stackItem;
+	while(expression[idx] != '\0'){
+		item = expression[idx];
+		if(item == '(' || item =='[' || item == '{'){
+			push(&s, item);
+		}
+		
+		if(item == ')'){
+			stackItem = pop(&s);
+			if(stackItem != '(') return 1;
+		}
+
+		if(item == ']'){
+			stackItem = pop(&s);
+			if(stackItem != '[') return 1;
+		}
+
+		if(item == '}'){
+			stackItem = pop(&s);
+			if(stackItem != '{') return 1;
+		}
+		idx++;
+	}
+	if(s.ll.size != 0) return 1;
+	return 0;
 }
 
 ////////////////////////////////////////////////////////////

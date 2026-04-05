@@ -113,6 +113,24 @@ int main()
 void reverse(Queue *q)
 {
 /* add your code here */
+	if(isEmptyQueue(q)){
+		return;
+	}
+
+	Stack temp_s;
+	temp_s.ll.head = NULL;
+	temp_s.ll.size = 0;
+
+	int queSize = q -> ll.size;
+	int queItem;
+	for (int i=0; i < queSize; i++){
+		queItem = dequeue(q);
+		push(&temp_s, queItem);
+	}
+	for (int i=0; i < queSize; i++){
+		queItem = pop(&temp_s);
+		enqueue(q, queItem);
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

@@ -117,6 +117,22 @@ int identical(BTNode *tree1, BTNode *tree2)
 
 {
    /* add your code here */
+    
+    if(tree1 == NULL || tree2 == NULL){
+        if(tree1 != NULL) return 0;
+        else if (tree2 != NULL) return 0;
+        else return 1;
+    }
+
+    int cru_left;
+    int cru_right;
+
+    if (tree1 -> item != tree2 -> item) return 0;
+
+    cru_left = identical(tree1 -> left, tree2 -> left);
+    cru_right = identical(tree1 -> right, tree2 -> right);
+
+    return cru_left && cru_right;
 }
 
 /////////////////////////////////////////////////////////////////////////////////

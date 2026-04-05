@@ -89,33 +89,51 @@ void RecursiveReverse(ListNode **ptrHead)
 {
 	/* add your code here */
 	
-	ListNode *nodeArray[100];
-	int idx = 0;
+	// ListNode *nodeArray[100];
+	// int idx = 0;
 
-	ListNode *cur;
+	// ListNode *cur;
 
-	cur = *ptrHead;
-	if(cur == NULL) return;
+	// cur = *ptrHead;
+	// if(cur == NULL) return;
 
-	while(cur){
-		nodeArray[idx] = cur;
-		cur = cur -> next;
-		idx++;
-	}
+	// while(cur){
+	// 	nodeArray[idx] = cur;
+	// 	cur = cur -> next;
+	// 	idx++;
+	// }
 
-	idx--;
-	*ptrHead = nodeArray[idx];
-	idx--;
+	// idx--;
+	// *ptrHead = nodeArray[idx];
+	// idx--;
 
-	cur = *ptrHead;
+	// cur = *ptrHead;
 
-	while(idx >= 0){
-		cur->next = nodeArray[idx];
-		cur = cur ->next;
-		idx --;
-	}
+	// while(idx >= 0){
+	// 	cur->next = nodeArray[idx];
+	// 	cur = cur ->next;
+	// 	idx --;
+	// }
 
-	cur -> next = NULL;
+	// cur -> next = NULL;
+
+
+	// base case
+	if (*ptrHead == NULL) return;
+	if ((*ptrHead)->next == NULL) return;
+
+	ListNode *first, *rest;
+
+	first = (*ptrHead);
+	rest = (*ptrHead) -> next;
+
+	RecursiveReverse(&rest);
+
+	(*ptrHead) = rest;
+
+	first -> next -> next = first;
+	first -> next = NULL;
+
 }
 
 //////////////////////////////////////////////////////////////////////////////////

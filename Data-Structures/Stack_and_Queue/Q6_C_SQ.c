@@ -112,6 +112,14 @@ int main()
 void removeUntil(Stack *s, int value)
 {
 /* add your code here */
+	if (isEmptyStack(s)) return;
+	int stackValue;
+
+	while(!isEmptyStack(s)){
+		stackValue = peek(s);
+		if(stackValue == value) return;
+		pop(s);
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////////////
