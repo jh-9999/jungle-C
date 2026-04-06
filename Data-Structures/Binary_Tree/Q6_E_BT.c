@@ -106,6 +106,14 @@ int main()
 void printSmallerValues(BTNode *node, int m)
 {
 	/* add your code here */
+    if(node == NULL) return;
+
+    printSmallerValues(node -> left, m);
+    printSmallerValues(node -> right, m);
+
+    if(node -> item < m){
+        printf("%d", node -> item);
+    }
 }
 
 //////////////////////////////////////////////////////////////////////////////////

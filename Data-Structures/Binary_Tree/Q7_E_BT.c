@@ -103,6 +103,24 @@ int main()
 int smallestValue(BTNode *node)
 {
 	/* add your code here */
+    if (node == NULL) return 0;
+
+    if (node -> left == NULL && node -> right == NULL){
+        return node->item;
+    }
+
+    int min = node -> item;
+    int left , right;
+
+    if(node -> left != NULL){
+        left = smallestValue(node -> left);
+        if (left < min) min = left;
+    }
+    if(node -> right != NULL){
+        right = smallestValue(node -> right);
+        if (right < min) min =right;
+    }
+    return min;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

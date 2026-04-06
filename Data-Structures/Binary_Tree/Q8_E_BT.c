@@ -100,9 +100,26 @@ int main()
 
 //////////////////////////////////////////////////////////////////////////////////
 
+
+
 int hasGreatGrandchild(BTNode *node)
 {
 	/* add your code here */
+
+    if(node == NULL) return 0;
+
+    int left, right, my_score;
+
+    left = hasGreatGrandchild(node -> left);
+    right = hasGreatGrandchild(node -> right);
+
+    my_score = (left > right ? left : right) + 1;
+
+    if(my_score >=4){
+        printf("%d",node -> item);
+    }
+
+    return my_score;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

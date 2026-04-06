@@ -104,6 +104,17 @@ int sumOfOddNodes(BTNode *node)
 
 {
     /* add your code here */
+    if(node == NULL) return 0;
+
+    int left, right, odd = 0;
+
+    left = sumOfOddNodes(node -> left);
+    right = sumOfOddNodes(node -> right);
+
+    if (node -> item % 2 != 0){
+        odd = node -> item;
+    }
+    return left + right + odd;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

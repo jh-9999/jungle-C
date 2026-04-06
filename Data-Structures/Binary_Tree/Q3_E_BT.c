@@ -102,6 +102,23 @@ int countOneChildNodes(BTNode *node)
 
 {
     /* add your code here */
+    if (node == NULL) return 0;
+
+    int left, right;
+
+    left = countOneChildNodes(node -> left);
+    right = countOneChildNodes(node -> right);
+
+    if(node -> left == NULL && node -> right == NULL){
+        return left + right + 0;
+    }else if (node -> left == NULL || node -> right == NULL){
+        return left + right + 1 ;
+    }else {
+        return left + right + 0 ;
+    }
+
+    // int my_score = (node -> left == NULL) != (node -> right == NULL);
+    // return left + right + my_score;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
