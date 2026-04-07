@@ -91,6 +91,22 @@ int main()
 void inOrderTraversal(BSTNode *root)
 {
 	 /* add your code here */
+	if (root == NULL) return;
+
+	BSTNode *cur = root;
+	Stack s;
+	s.top = NULL;
+
+	while(cur != NULL || isEmpty(&s) == 0){
+		while(cur != NULL){
+			push(&s, cur);
+			cur = cur -> left;
+		}
+
+		cur = pop(&s);
+		printf("%d", cur -> item);
+		cur = cur -> right;
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////
